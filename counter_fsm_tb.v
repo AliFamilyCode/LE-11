@@ -27,12 +27,13 @@ module test;
   wire [7:0] tens_count; //For tens place
 
   wire tens_en;
-
+  wire fivefour_reset;
+  assign fivefour_reset = (ones_count == 8'd9 && tens_count == 8'd4)
   assign tens_en = en && (ones_count == 8'd9); //If enable is on, and reached 9, let the tens counter count 
 
   programmable_counter U1( // Ones counter
     .clk(clk),
-    .reset(reset),
+    .reset(reset || reset_count),
     .en(en),
     .terminal_count(8'd9),
     .count(ones_count)
@@ -40,12 +41,12 @@ module test;
 
   programmable_counter U2( //Tens counter dependant on ones
     .clk(clk),
-    .reset(reset),
+    .reset(reset || reset_count),
     .en(tens_en),
     .terminal_count(8'd5),
     .count(tens_count)
   );
-
+  
   initial begin
     en = 0;
     clk = 0;
