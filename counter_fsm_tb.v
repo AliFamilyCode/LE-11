@@ -42,7 +42,7 @@ module test;
     .clk(clk),
     .reset(reset),
     .en(tens_en),
-    .terminal_count(8'd3),
+    .terminal_count(8'd5),
     .count(tens_count)
   );
 
